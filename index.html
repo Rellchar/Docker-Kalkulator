@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Sederhana - Docker</title>
+  <style>
+   * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f1f5f9;
+    }
+    .calculator {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 300px;
+    }
+    .title {
+      color: #94a3b8;
+      font-size: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    #display {
+      width: 100%;
+      height: 56px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: none;
+      border-radius: 10px;
+      text-align: right;
+      padding: 0 14px;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 48px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #334155;
+      color: #f8fafc;
+      transition: background 0.15s;
+    }
+    button:hover { background: #475569; }
+    .operator { background: #0284c7; }
+    .operator:hover { background: #0369a1; }
+    .clear { background: #dc2626; }
+    .clear:hover { background: #b91c1c; }
+    .equal { background: #16a34a; grid-column: span 2; }
+    .equal:hover { background: #15803d; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="title">CALCULATOR</div>
+    <input type="text" id="display" readonly placeholder="0" />
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button onclick="deleteLast()">DEL</button>
+      <button class="operator" onclick="appendValue('/')">÷</button>
+      <button class="operator" onclick="appendValue('*')">×</button>
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="operator" onclick="appendValue('-')">-</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="operator" onclick="appendValue('+')">+</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('.')">.</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('00')">00</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function appendValue(val) {
+      display.value += val;
+    }
+
+    function clearDisplay() {
+      display.value = '';
+    }
+
+    function deleteLast() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+      try {
+        if (display.value === '') return;
+        const result = Function('"use strict";return (' + display.value + ')')();
+        display.value = Number.isFinite(result) ? result : 'Error';
+      } catch {
+        display.value = 'Error';
+      }
+    }
+  </script>
+</body>
+</html>
